@@ -488,11 +488,11 @@
 	// FUNCTION:	Announce Game Start and initialise script and controller
 	
 	// Globals
-	// Build MyStatusFile Path using &MyStatusFile1, &CMDRName, MyStatusFile2
+	// Build MyStatusFile Path using &MyStatusFilePath, &CMDRName, MyStatusFileSuffix
 	
 	char	MyStatusFile;
-	// MyStatusFile1 is set in ED_Usersettings.tmh
-	alias	MyStatusFile2 = "StatusFile.json";
+	// MyStatusFilePath is set in ED_Usersettings.tmh
+	alias	MyStatusFileSuffix = "StatusFile.json";
 	
 	int fnGameStarted(int dummy = 0) {
 		
@@ -502,7 +502,7 @@
 		printf("\x0a++	GAME STARTED @	%s\x0a\x0a", fnGetTOD());
 		
 		GameLoaded = YES;				// Could we use just the one of these?
-		StartupLock = OFF;
+		StartupLock = OFF;				// Keeping both for readability for now
 
 		Dim(&lastJournalData, 1);		// Initialise &lastJournalData alias prior to calling stfnReadMyJournalData() for the first time 
 		lastJournalData[0] = NUL;
@@ -536,12 +536,12 @@
 		// Build MyStatusFile path...
 		// Format:	MyStatusFile - "C:\\Thrustmaster\\Common\\Output\\<CMDRName>StatusFile.json";
 		printf("\x0a\++	Load MyStates from file...\x0a");
-		Dim(&MyStatusFile, strlen(&MyStatusFile1)+strlen(&MyStatusFile2)+strlen(&CMDRName)+1);
+		Dim(&MyStatusFile, strlen(&MyStatusFilePath)+strlen(&MyStatusFileSuffix)+strlen(&CMDRName)+1);
 		MyStatusFile[0] = 0;
-		sprintf(&MyStatusFile, "%s%s%s", &MyStatusFile1, &CMDRName, &MyStatusFile2);
+		sprintf(&MyStatusFile, "%s%s%s", &MyStatusFilePath, &CMDRName, &MyStatusFileSuffix);
 		MyStatusFile[strlen(&MyStatusFile)] = 0;									// nul terminate the char array 
 		
-		if(DEBUG>0) printf("MyStatusFile is %s\x0a", &MyStatusFile);
+		if(DEBUG>0) printf("Full path and filename for MyStatusFile is %s\x0a", &MyStatusFile);
 		
 		stfnMyStates(LOAD);															// Load script status variables (not covered in status.json) and modified User Settings 
 		
@@ -2027,6 +2027,8 @@
 	//	Global vars
 	
 	alias TOD24 = "HH:MM:SS";
+	alias TODRAW = "yyyyhhmmss";
+	int yyyy = "2026";										// AFTER TESTING - Move to GlobalVars.tmh
 	
 	int fnGetTOD() {
 
@@ -2036,6 +2038,10 @@
 		int HH = "##";
 		int MM = "###";										// includes leading ':'
 		int SS = "###";										// includes leading ':'
+		
+		int hh = "##";										// Raw hours
+		int mm = "##";										// Raw minutes
+		int ss = "##";										// Raw seconds 
 
 		system("powershell -NoProfile -Command \"Get-Date -Format HH:mm:ss\" > c:\\tod.txt");	// Writes 24hr clock time
 
@@ -2046,10 +2052,16 @@
 			fclose(fp);
 
 			strsub(HH, TOD, 0, 1);							// Extract 'HH'
-			strsub(MM, TOD, 2, 4);							// Extract ":MM'
-			strsub(SS, TOD, 5, 7);							// Extract ":SS"
+			strsub(MM, TOD, 2, 4);							// Extract ':MM'
+			strsub(SS, TOD, 5, 7);							// Extract ':SS'
+
+			strsub(hh, TOD, 0, 1);							// Extract 'hh'
+			strsub(mm, TOD, 3, 4);							// Extract 'mm'
+			strsub(ss, TOD, 6, 7);							// Extract 'ss'
 			
 			sprintf(&TOD24, "%s%s%s", HH, MM, SS);			// Reconstruct TOD as TOD24
+			sprintf(&TODRAW, "%s%s%s%s", yyyy, hh, mm, ss);	// Used to write newstatus-yyyyhhmmss.json
+			
 			return &TOD24;									// Return the result
 		}
 	}
@@ -2349,22 +2361,23 @@
 
 
 	//	Function:	Engage Docking computer when docking request granted, AutoDock is set and masslocked
-	//	Parameters:	dummy. enables calls via REXEC and DeferCall 
+	//	Parameters:	dummy. enables calls via REXEC and DeferCall
+	//	NOTE:		Every second iteration of the loop the display gets overlaid. The in between iterations effectively turn the overlay off thus causing a blink effect
 
 	//	GLOBAL
 	int AutoDC = 0;			// Checked during fMassLocked trap in ED_StateTracker.tmh 
 	
 	int fnEngageDC(int dummy) {
 
-		int FlashOverlay = 11;
+		int FlashOverlay = 13;
 		
 		if (fMassLocked) {
 			ActKey(KEYON+PULSE+SetSpeed0);
 			AutoDC = 0;
-			while (FlashOverlay != 0) {											// Flash Auto Dock message 5 times
+			while (FlashOverlay != 0) {											// Flash Auto Dock message 6 times
 				fnOverlay("Auto dock engaged", 1, 610, 970, 3, "AutoDock");		// 1 second, centre, near bottom, yellow, id 
 				FlashOverlay = FlashOverlay - 1;
-				Sleep(2000);
+				Sleep(2000);													// Need Sleep to slow the loop. Controls frozen whilst sleep is active
 			}
 		}
 		else {
@@ -2729,7 +2742,9 @@
 	//	Parameter:	dummy - enables DeferCall() or REXEC()
 	//	Globals:	Uses &MainShipStatus, defined in ED_GlobalVars
 
-	int DISMISSED = 0;
+	// GLOBALS 
+	
+	int DISMISSED = 0;							// NOTE: The whole Dismissed/Recalled code needs an overhaul, or dropped completely due to introduction of Nomad and Rhino which break the current logic.
 	
 	int fnGetMainShipStatus(int dummy=0) {
 
@@ -2752,8 +2767,8 @@
 					printf("!!	DEBUG: fnGetMainShipStatus() - MainShipStatus has returned as zero length string\x0a");
 				}
 				else {														// if not empty, print result
-					if (strcmp(&MainShipStatus , "Present")==0)			fnOverlay("MainShipStatus = Recalled", 10, 595, 960, 3, "MainShipStatus");
-					else if (strcmp(&MainShipStatus , "Dismissed")==0)	fnOverlay("MainShipStatus = Dismissed", 10, 593, 960, 3, "MainShipStatus");
+//					if (strcmp(&MainShipStatus , "Present")==0)			fnOverlay("MainShipStatus = Recalled", 10, 595, 960, 3, "MainShipStatus");
+//					else if (strcmp(&MainShipStatus , "Dismissed")==0)	fnOverlay("MainShipStatus = Dismissed", 10, 593, 960, 3, "MainShipStatus");
 						
 					printf("!!	DEBUG: fnGetMainShipStatus() - MainShipStatus = %s\x0a", &MainShipStatus);
 
@@ -2774,19 +2789,22 @@
 	//	Usage:		PSF+EFLNORM calls this function
 
 	// --- GLOBALS
-	int DebugFunction = "Reset Controllers";		// Print to console at script run time
+//	int DebugFunction = "Reset Controllers";		// Print to console at script run time
+	int DebugFunction = "Copy status.json";			// Print to console at script run time
 		
 	int fnDEBUG(int dummy = 0) {
-		int fnName = "fnDebug";
+		int fnName = "fnDEBUG";
 		int reason = 0;
 		
 		// Issue: joystick unresponsive
 		if (DEBUG > 0) {
-			fnVPOutput("DEBUG: Reinitialising Joystick", 0, 2);					// DEBUG message
+//			fnVPOutput("DEBUG: Reinitialising Joystick", 0, 2);					// DEBUG message
 			
-			initJoystickAxis();
-			DefEventHandler(EV_HID_INPUT_DATA, &MyJoystick, JOYX);
-			DefEventHandler(EV_HID_INPUT_DATA, &MyJoystick, JOYY);
+//			initJoystickAxis();
+//			DefEventHandler(EV_HID_INPUT_DATA, &MyJoystick, JOYX);
+//			DefEventHandler(EV_HID_INPUT_DATA, &MyJoystick, JOYY);
+			
+			stfnNewStatusFile();
 
 		}
 		else reason = "Debug must be set greater than 0";
