@@ -9,7 +9,8 @@
 	Index:				FUNCTION
 	Line    40: 		int stfnReadMyJournalData() {
 	Line   120: 		int stfnReadStatusJson() {
-	Line   268: 		int stfnWriteMaxJson() {
+//	Line   268: 		int stfnWriteMaxJson() {
+	Line   268: 		int stfnNewStatusFile() {
 	Line   325: 		int stfnGetKeyValue(alias pattern, int vtype, int jsonfile = 0) {
 	Line   438: 		int stfnDecodeFlags() {
 	Line   542: 		int stfnDecodeFlags2() {
@@ -181,7 +182,8 @@
 						loop = 0;
 						
 						if (PreserveMaxJson) {
-							stfnWriteMaxJson();
+//							stfnWriteMaxJson();
+							stfnNewStatusFile();
 						}
 					}
 				}
@@ -263,25 +265,34 @@
 
 
 	// FUNCTION:	Copies status.json as NewMaxJson.json in Journal folder each time a new max length status.json is found
-	// Requires:	'MaxStatusFile' string variable to be correctly set in ED_UserSettings file
-	// Called by:	stfnReadStatusJson() each time NewMaxJson is found
+	// Requires:	'NewStatusFile' string variable to be correctly set in ED_UserSettings file
+	// Called by:	1. stfnReadStatusJson() each time NewMaxJson is found
+	//				2. fnDEBUG() to capture current status.json
 
-	int stfnWriteMaxJson() {			// This may now be redundant if the dynamic buf sizing code works.
+//	int stfnWriteMaxJson() {
+	int stfnNewStatusFile() {
 	
 		int 	fp;
-		int 	buf = NewMaxJson-1;
+//		int 	buf = NewMaxJson-1; 			// This may now be redundant
 		int		myResult;
-	
-		fp = fopen(&MaxStatusFile, "w");
+		
+		fnGetTOD();																// This sets TODRAW as current yyyyhhmmss
+		sprintf(&NewStatusFile, "%sNewStatus-%s.json", &JournalFolder, &TODRAW);
+		
+//		fp = fopen(&MaxStatusFile, "w");
+		fp = fopen(&NewStatusFile, "w");
 		
 		if (fp) {
-			myResult = fwrite(&myJson, 1, buf, fp);
+//			myResult = fwrite(&myJson, 1, buf, fp);
+			myResult = fwrite(&myJson, 1, strlen(&myJson), fp);
 			fclose(fp);
 			if (myResult == 0) {
-				printf("!!	Error writing new MaxJson file.\x0a");
+//				printf("!!	Error writing new MaxJson file.\x0a");
+				printf("!!	Error copying status.json file.\x0a");
 			}
 			else {
-				printf("++	New MaxJson file written (%d)	++\x0a\x0a", NewMaxJson);
+//				printf("++	New MaxJson file written (%d)	++\x0a\x0a", NewMaxJson);
+				printf("++	status.json file copied	++\x0a\x0a");
 			}
 		}
 	}
@@ -297,7 +308,7 @@
 	//
 	// Output:		Sets &keyvalue if key value type = STRING, otherwise returns key value (FLOAT or INTEGER)
 	
-	// Valid Key Names:	refer Journal Manual @ http://hosting.zaonce.net/community/journal/v37/Journal_Manual_v37.pdf 
+	// Valid Key Names:	refer Journal Manual @ http://hosting.zaonce.net/community/journal/v38/Journal_Manual_v38.pdf 
 	//
 	//				HORIZONS: pattern(vtype)
 	//				NOTE: This script is not compatible with Legacy Horizons (ie pre- v4 game client)
@@ -1125,7 +1136,7 @@
 		//			...or we're pulled out of witchspace
 		// FUNCTION:
 		//			1) Turn HUD off on entry and back on when we exit FSDJump if FSDGUI is set
-		//			2) Set HUDMode to Analysis and Firegroup to 0 if AutoHONK is set 
+		//			2) Set HUDMode to Analysis, Firegroup to 0 if AutoHONK is set and fire Discovery Scanner (must be set to 1 in FG A on your ship) 
 
 		int needDelay = 0;
 
@@ -1752,7 +1763,7 @@
 
 	// FUNCTION:	Save certain global variables and states not included in status.json
 	// PURPOSE:		Save current status of certain variables to carry over between games or menu logs
-	// REQUIRES:	'MyStatusFile' path must be set correctly within ED_UserSettings.tmh file
+	// REQUIRES:	'MyStatusFilePath' path must be set correctly within ED_UserSettings.tmh file
 	// PARAMETERS:	action = SAVE or LOAD
 
 	// Global declarations for stfnMyStates()
