@@ -1,4 +1,4 @@
-﻿# v40 - 2026-08-25: corrected ATC station-name apostrophe normalization and retained ATC playback gate.
+﻿# v41 - 2026-12-06: trap when an unknown (new) ship is encountered
 #
 # ProcessJournal.ps1
 #
@@ -429,6 +429,13 @@ function Process-NewLines {
 			"Loadout" {
 				if ("Ship" -in $entry.PSObject.Properties.Name) {
 					$ShipType = Get-MappedValue -MapName "ShipType_map" -Key $entry.ship
+
+					if ([string]::IsNullOrWhiteSpace($ShipType) -or $ShipType -eq "not found") {
+						Write-Host "[$localtime] : WARNING - Unknown ship detected!" -ForegroundColor Red
+						Write-Host "[$localtime] : Ship identifier = '$($entry.ship)'" -ForegroundColor Yellow
+						Write-Host "[$localtime] : Ship not found in EDData.json (ShipType_map)" -ForegroundColor Yellow
+					}
+
 					$Global:newShipType = $ShipType
 					if ($Global:Debug) {
 						if (-not $Global:GameRunning) {
