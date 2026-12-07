@@ -8,13 +8,16 @@
 	//							THRUSTMASTER WARTHOG REQUIRED								//
 
 	// This file:	ED_Enhanced_Main.tmc	 		v600.0					// New Major Version
-	// Supports:	Elite Dangerous 				v4.4.1.0				// Does not support Legacy Horizons
-	// Requires:	TARGET 							v3.0.26.303				// https://support.thrustmaster.com/
-	//				Joystick firmware				v12
+	// Supports:	Elite Dangerous 				v4.4.2.1				// Does not support Legacy Horizons
+	// Requires:	TARGET 							TARGET_v3.0.26.505_rev1	// https://support.thrustmaster.com/
+	//				Thrustmaster Drivers			2026_TMHW_1				// 
+	//				Joystick firmware				v12						// WARTHOG vI
 	//				Throttle firmware 				v23
 	//				AVA firmware					v2.07					// NOTE: AVA users opting to stay on older firmware 
 	//																		// need to use TARGET V3.0.24.618_rev1
-		
+	
+	// Uses latest game journal file				http://hosting.zaonce.net/community/journal/v38/Journal_Manual_v38.pdf
+	
 	//	LEGEND:	This script package calls functions using the naming convention set out in the table 
 	//			below and within the following support files
 	// ==============================================================================================
@@ -61,12 +64,12 @@
 
 	include "target.tmh"
 
-	// "include target.tmh" is mandatory all .tmc script files.
+	// "include target.tmh" is mandatory in all .tmc script files.
 	// 		when loaded, target.tmh includes --> "defines.tmh" and "hid.tmh"
 	// 		when loaded, hid.tmh includes --> "sys.tmh"
 	//		...this ensures these critical THRUSTMASTER TARGET script files are loaded in the correct order
 
-	//      The above 4x .tmh files are bundled with the TARGET software and are potentially replaced with each update.
+	//      The above 4x .tmh files are bundled with the TARGET software and are potentially replaced with each TARGET Software update.
 
 	/////////////////////////////////////////////////////////////////////////////
 	///                                                                       ///
@@ -76,20 +79,25 @@
 
 	// NOTE: The order that these files are 'included' matters!
 	
+	// Include Defines, variable declarations, bindings and user settings first
 	include "..\\..\\Common\\ScriptFiles\\ED_ScriptDefines.ttm"					
 	include "..\\..\\Common\\ScriptFiles\\ED_GameBindings.ttm"
 	include "..\\..\\Common\\ScriptFiles\\ED_GlobalVars.tmh"
 	include "ED_UserSettings.tmh"
+
+	// Include code files next
 	include "..\\..\\Common\\ScriptFiles\\ED_Macros.tmh"
 	include "ED_Initialise.tmh"
 	include "..\\..\\Common\\ScriptFiles\\ED_Functions.tmh"
 	include "..\\..\\Common\\ScriptFiles\\ED_StateTracker.tmh"
 	include "..\\..\\Common\\ScriptFiles\\ED_Toggles.tmh"
+	
+	//Include Mapkey assignment file last
 	include "ED_MapKeyAssignment.tmh"
 
 //- Excluded from github - remove prior to publishing
 //-	DEBUG	+++++
-	include "ED_Development.tmh"
+	include "ED_Development.tmh"	// Once development code is tested and tidied up it should be moved into one of the code files 
 //-	DEBUG	+++++
 		
 	// ------------ //
@@ -130,6 +138,8 @@
 		Exclude(&AVA_F18L);
 		Exclude(&AVA_Airbus);
 		Exclude(&AVA_AirbusL);
+		Exclude(&AVA_SolR);
+		Exclude(&AVA_SolRL);
 		Exclude(&Sol_F16);
 		Exclude(&Sol_F16L);
 		Exclude(&Sol_F18);
@@ -139,6 +149,14 @@
 		Exclude(&Sol_Airbus);
 		Exclude(&Sol_AirbusL);
 		Exclude(&Sol_Throttle);					// Looks to use same mapfile as TWCSThrottle 
+		Exclude(&Dragonfly_SolR);
+		Exclude(&Dragonfly_SolRL);
+		Exclude(&Dragonfly_F16);
+		Exclude(&Dragonfly_F16L);
+		Exclude(&Dragonfly_F18);
+		Exclude(&Dragonfly_F18L);
+		Exclude(&Dragonfly_Airbus);
+		Exclude(&Dragonfly_AirbusL);
 
 		if(Init(&EventHandle)) return 1;
 				
