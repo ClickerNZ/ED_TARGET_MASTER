@@ -19,7 +19,7 @@
 
 	// START
 
-	define KBLayout 				KB_ENG					// Default Keyboard Layout. Options = KB_FR or KB_GER
+	define	KBLayout 				KB_ENG					// Default Keyboard Layout. Options = KB_FR or KB_GER
 	
 	define	ControllerCheck			ENABLED					// ENABLED:		Abort script if compatible Joystick or Throttle not found during CheckControllers() function at script start
 
@@ -144,7 +144,7 @@
 	//                                                                                                                             //
 	//   The following defines align to the FLAGS and FLAGS2 bitmasks within status.json as defined in the Journal Documentation   //
 	//                                                                                                                             //
-	//        STATUS.JSON : Refer Section 14 in http://hosting.zaonce.net/community/journal/v37/Journal_Manual_v37.pdf             //
+	//        STATUS.JSON : Refer Section 14 in http://hosting.zaonce.net/community/journal/v38/Journal_Manual_v38.pdf             //
 	//                                                                                                                             //
 	// --------------------------------------------------------------------------------------------------------------------------- //
 
