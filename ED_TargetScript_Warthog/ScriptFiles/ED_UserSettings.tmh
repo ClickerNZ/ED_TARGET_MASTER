@@ -92,7 +92,7 @@
 	define	StatusReadRate		500			// Set Read Loop rate in milliseconds. (ie 500 = read status.json twice a second)
 											// You may see issues if this is set too small. If you do, raise this value to 750, 1000, or higher
 											// Setting this number to 1000 or above will result in noticeable lag for some functions
-	int	PreserveMaxJson			= DIASABLED;	// If Enabled, keeps a copy of the longest status.json found in the journal folder
+	int	PreserveMaxJson			= DISABLED;	// If Enabled, keeps a copy of the longest status.json found in the journal folder
 
 	// -------------- //
 	//  MyStatusFile  //
@@ -175,8 +175,8 @@
 	// Aliases for 'DefaultVoice' and 'AltVoice' MUST point to voices installed on your PC to work.
 	// Follow the instructions in the links provided above to add the voices you want to your PC
 	
-	int		DefaultVoice		= &Catherine;			// Set your preferred (installed) voice here
-	int		AltVoice			= &James;				// Secondary Voice refer fnTextToSpeech() on usage.
+	int		DefaultVoice		= &Zira;				// Set your preferred (installed) voice here
+	int		AltVoice			= &David;				// Secondary Voice refer fnTextToSpeech() on usage.
 
 	// ---------------------- //
 	// Voice Enabled Training //
@@ -257,6 +257,8 @@
 	int	ChatTABs				= 2;					//	Set to number of Chat Tabs you have setup within the Comms Panel, in game. (Valid = 1-4)
 	
 	int	PrivateGroup			= 1;					//	Value 1 - 3. Select Private Group 1, 2 or 3. Used for menulog automation
+	
+	int EnableOverlay			= ENABLED;				// Enable/Disable - requires EDMC + EDMCOverlay plugin installed.
 
 	// ------------------------ //
 	// Axis Curves and Settings //
