@@ -6,55 +6,58 @@
 	//					   		 This file: ED_Functions.tmh								//
 /*
 	Index:				FUNCTION
-	Line    68: 		int fnNotValid(int fnName, int reason=0) {
-	Line    86: 		int fnStartupMapKeyMode() {
-	Line   112: 		int fnGetFlightMode() {
-	Line   142: 		int fnLEDBrightness(int x = NOCHANGE) {
-	Line   162: 		int fnFlashLED(int x) {	
-	Line   179: 		int fnSetLEDs(int dummy=NUL) {
-	Line   212: 		int fnFlashStart() {
-	Line   261: 		int fnTextToSpeech(int text, int VolumeOverride=0, int Voice=DefaultVoice) {
-	Line   303: 		int fnVoiceVolume(int x) {
-	Line   365: 		int fnOverlay(int OverlayText, int OverlayTTL=10, int OverlayX=600, int OverlayY=980, int OverlayColor=3, int OverlayID=0, int OverlaySize=3) {
-	Line   417: 		int fnWriteTTSQueue(alias TTSExport) {
-	Line   469: 		int fnSoundFX(int wavfile, int vol = 100, int loops = 1) {
-	Line   495: 		int fnGameStarted(int dummy = 0) {
-	Line   612: 		int fnPIPMode(int x) {
-	Line   663: 		int fnPIPManager(int PwrPriority) {
-	Line   700: 		int fnPIPMapper(int maxPIPx=0, int minPIPy=0, int balPIPz=0) {
-	Line   740: 		int fnAdvFireControl(int x) {
-	Line   821: 		int fnAdvancedSCB(int x = 0) {
-	Line   879: 		int fnHeatsink(int param = 0) {
-	Line   918: 		int fnChaff(int dummy = 0) {
-	Line   946: 		int fnDeploySRV(int x) {
-	Line   998: 		int fnDeployFighter(int x) {
-	Line  1053: 		int fnDRShip() {
-	Line  1076: 		int fnRequestDock() {
-	Line  1100: 		int fnHangarServices(int x) {
-	Line  1176: 		int fnIdleLock(int x) {
-	Line  1211: 		int fnCheckFSDCharge(int EngineText) {
-	Line  1242: 		int fnCheckFiregroup() {
-	Line  1258: 		int fnClearChatBox(int mode = 0) {
-	Line  1322: 		int fnModeSwitch(int mode) {
-	Line  1425: 		int fnVPOutput(int VPOutput, int VolumeOverride=0, int Type=0) {
-	Line  1447: 		int fnPrintState() {
-	Line  1458: 		int fnStateDump() {
-	Line  1624: 		int fnGetTOD() {
-	Line  1658: 		int fnMyName() {
-	Line  1687: 		int fnGreetCMDR(int dummy = 0) {
-	Line  1740: 		int fnSelectFiregroup(int fg) {
-	Line  1781: 		int fnGetStationName(int dummy=0) {
-	Line  1805: 		int fnDockingStatus(int dummy) {
-	Line  1950: 		int fnEngageDC(int dummy) {
-	Line  1966: 		int fnFighterStatus(int dummy = 0) {
-	Line  1987: 		int fnPANIC(int panic = 0) {
-	Line  2024: 		int fnInputCMD(int dummy = 0) {
-	Line  2093: 		int fnTripTime(int dummy = 0) {
-	Line  2193: 		int fnSetOriginStation(int action) {
-	Line  2245: 		int fnGetShipType(int dummy=0) {
-	Line  2279: 		int fnDEBUG(int dummy = 0) {
-	Line  2302: 		int findstr(alias string, alias substring) {
-	Line  2327: 		int strcpy(alias dst, alias src) {
+	Line    71: 		int fnNotValid(int fnName, int reason=0) {
+	Line    89: 		int fnStartupMapKeyMode() {
+	Line   115: 		int fnGetFlightMode() {
+	Line   145: 		int fnLEDBrightness(int x = NOCHANGE) {
+	Line   165: 		int fnFlashLED(int x) {
+	Line   182: 		int fnSetLEDs(int dummy=NUL) {
+	Line   216: 		int fnFlashStart() {
+	Line   269: 		int fnTextToSpeech(int text, int VolumeOverride=0, int Voice=DefaultVoice) {
+	Line   311: 		int fnVoiceVolume(int x) {
+	Line   370: 		int fnOverlay(int OverlayText, int OverlayTTL=10, int OverlayX=600, int OverlayY=980, int OverlayColor=3, int OverlayID=0, int OverlaySize=2) {
+	Line   422: 		int fnWriteTTSQueue(alias TTSExport) {
+	Line   474: 		int fnSoundFX(int wavfile, int vol = 100, int loops = 1) {
+	Line   500: 		int fnGameStarted(int dummy = 0) {
+	Line   617: 		int fnPIPMode(int x) {
+	Line   668: 		int fnPIPManager(int PwrPriority) {
+	Line   705: 		int fnPIPMapper(int maxPIPx=0, int minPIPy=0, int balPIPz=0) {
+	Line   745: 		int fnAdvFireControl(int x) {
+	Line   826: 		int fnAdvancedSCB(int x = 0) {
+	Line   884: 		int fnHeatsink(int param = 0) {
+	Line   923: 		int fnChaff(int dummy = 0) {
+	Line   953: 		int fnDeploySRV(int x) {
+	Line  1009: 		int fnDeployFighter(int x) {
+	Line  1064: 		int fnDRShip() {
+	Line  1089: 		int fnRequestDock() {
+	Line  1113: 		int fnHangarServices(int x) {
+	Line  1192: 		int fnIdleLock(int x) {
+	Line  1228: 		int fnCheckFSDCharge(int EngineText) {
+	Line  1259: 		int fnCheckFiregroup() {
+	Line  1275: 		int fnClearChatBox(int mode = 0) {
+	Line  1339: 		int fnModeSwitch(int mode) {
+	Line  1446: 		int fnVPOutput(int VPOutput, int VolumeOverride=0, int Type=0) {
+	Line  1469: 		int fnPrintState(int option = 0) {
+	Line  1482: 		int fnStateDump(int option = 0) {
+	Line  1650: 		int fnOverlayFlags(int dummy = 0) {
+	Line  2036: 		int fnGetTOD() {
+	Line  2080: 		int fnMyName() {
+	Line  2109: 		int	fnGreetCMDR(int dummy = 0) {
+	Line  2162: 		int fnSelectFiregroup(int fg) {
+	Line  2203: 		int fnGetStationName(int dummy=0) {
+	Line  2227: 		int fnDockingStatus(int dummy) {
+	Line  2373: 		int fnEngageDC(int dummy) {
+	Line  2396: 		int fnFighterStatus(int dummy = 0) {
+	Line  2417: 		int fnPANIC(int panic = 0) {
+	Line  2454: 		int fnInputCMD(int dummy = 0) {
+	Line  2523: 		int fnTripTime(int dummy = 0) {
+	Line  2623: 		int fnSetOriginStation(int action) {
+	Line  2675: 		int fnGetShipType(int dummy=0) {
+	Line  2708: 		int fnGetVehicleType(int dummy=0) {
+	Line  2753: 		int fnGetMainShipStatus(int dummy=0) {
+	Line  2799: 		int fnDEBUG(int dummy = 0) {
+	Line  2824: 		int findstr(alias string, alias substring) {
+	Line  2849: 		int strcpy(alias dst, alias src) {
 */
 	
 	// ---------------- //
@@ -356,7 +359,7 @@
 	//								- 2 Blue
 	//								- 3 Yellow (default)
 	//				Optional	- 'OverlayID' string. same IDs clobber previous message
-	//				Optional	- 'OverlaySize' integer for color
+	//				Optional	- 'OverlaySize' integer for size
 	//								- 0 tiny 
 	//								- 1 normal (default)
 	//								- 2 large
@@ -364,7 +367,7 @@
 	// Usage1:		
 	//
 	
-	int fnOverlay(int OverlayText, int OverlayTTL=10, int OverlayX=600, int OverlayY=980, int OverlayColor=3, int OverlayID=0, int OverlaySize=3) {
+	int fnOverlay(int OverlayText, int OverlayTTL=10, int OverlayX=600, int OverlayY=980, int OverlayColor=3, int OverlayID=0, int OverlaySize=2) {
 
 
 		int		OVRColor;
@@ -387,7 +390,7 @@
 			OVRID = OverlayID;
 		}
 		
-		if (OverlaySize == 0)		OVRSize		= "tiny";
+		if 		(OverlaySize == 0)	OVRSize		= "tiny";
 		else if (OverlaySize == 1)	OVRSize		= "small";
 		else if (OverlaySize == 2)	OVRSize		= "normal";
 		else						OVRSize		= "large";
@@ -2374,11 +2377,12 @@
 		if (fMassLocked) {
 			ActKey(KEYON+PULSE+SetSpeed0);
 			AutoDC = 0;
-			while (FlashOverlay != 0) {											// Flash Auto Dock message 6 times
-				fnOverlay("Auto dock engaged", 1, 610, 970, 3, "AutoDock");		// 1 second, centre, near bottom, yellow, id 
+	//		while (FlashOverlay != 0) {											// Flash Auto Dock message 6 times
+	//			fnOverlay("Auto dock engaged", 1, 610, 970, 3, "AutoDock");		// 1 second, centre, near bottom, yellow, id 
+				fnOverlay("Auto dock engaged", 10, 610, 970, 3, "AutoDock");	// 10 seconds, centre, near bottom, yellow, id 
 				FlashOverlay = FlashOverlay - 1;
-				Sleep(2000);													// Need Sleep to slow the loop. Controls frozen whilst sleep is active
-			}
+	//			Sleep(2000);													// Need Sleep to slow the loop. Controls frozen whilst sleep is active
+	//		}
 		}
 		else {
 			AutoDC = 1;							// wait for masslock and retry
