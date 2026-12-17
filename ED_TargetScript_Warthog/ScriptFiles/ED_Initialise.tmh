@@ -8,23 +8,25 @@
 	//								This file: ED_Initialise.tmh							//
 
 /*
-	Index:				FUNCTION
-	Line    52: 		int CheckControllers() {
-	Line   166: 		int initJoystickAxis() {
-	Line   186: 		int initThrottleAxis() {
-	Line   203: 		int initSliderAxis() {
-	Line   219: 		int initSlewAxis() {
-	Line   236: 		int initRudderAxis() {
-	Line   255: 		int initCurves(int profile, int print=NO, int announce=YES, int SaveCurveInfo=TRUE) {
-	Line   332: 		int initSliderCurve(int x) {
-	Line   364: 		int initTextToSpeech() {
-	Line   376: 		int initSoundFX() {
-	Line   436: 		int initUserSettings(int dummy = 0) {
-	Line   494: 		int fnResetUserSettings(int dummy = 0) {
-	Line   540: 		int fnEncodeUserSettings(int dummy = 0) {
-	Line   576: 		int fnDecodeUserSettings(int DecodeSettings) {
-	Line   608: 		int fnUserSettingsDelta(int dummy = 0)	{
-	Line   656: 		int fnCompareIntSettings(int dummy = 0) {
+	Index:			FUNCTION
+	Line    54: 		int CheckControllers() {
+	Line   168: 		int initJoystickAxis() {
+	Line   188: 		int initThrottleAxis() {
+	Line   205: 		int initSliderAxis() {
+	Line   221: 		int initSlewAxis() {
+	Line   238: 		int initRudderAxis() {	
+	Line   257: 		int initCurves(int profile, int print=NO, int announce=YES, int SaveCurveInfo=TRUE) {
+	Line   334: 		int initSliderCurve(int x) {
+	Line   367: 		int initTextToSpeech() {
+	Line   379: 		int initATCChatter() {
+	Line   393: 		int initOverlay() {
+	Line   405: 		int initSoundFX() {
+	Line   467: 		int initUserSettings(int dummy = 0) {
+	Line   527: 		int fnResetUserSettings(int dummy = 0) {
+	Line   575: 		int fnEncodeUserSettings(int dummy = 0) {
+	Line   613: 		int fnDecodeUserSettings(int DecodeSettings) {
+	Line   647: 		int fnUserSettingsDelta(int dummy = 0)	{
+	Line   697: 		int fnCompareIntSettings(int dummy = 0) {
 */
 
 	// START
@@ -445,6 +447,8 @@
 	int		defSCOLowFuelFailsafe;	// ENABLED/DISABLED
 	int		defAutoDisembark;		// ENABLED/DISABLED
 	int		defAutoPIPS;			// ENABLED/DISABLED
+	int		defEnableOverlay;		// ENABLED/DISABLED
+	int		defAutoDock;			// ENABLED/DISABLED
 
 	// Integer settings
 	int		defFAOFFCurves;			// OFF, SLOWEST, SLOW, MEDIUM, MILD 
@@ -487,6 +491,8 @@
 		defSCOLowFuelFailsafe	= SCOLowFuelFailsafe;	// ENABLED/DISABLED
 		defAutoDisembark		= AutoDisembark;		// ENABLED/DISABLED
 		defAutoPIPS				= AutoPIPS;				// ENABLED/DISABLED
+		defEnableOverlay		= EnableOverlay;		// ENABLED/DISABLED
+		defAutoDock				= AutoDock;				// ENABLED/DISABLED
 		
 		// Integer settings
 		defFAOFFCurves			= FAOFFCurves;			// OFF, SLOWEST, SLOW, MEDIUM, MILD  
@@ -545,6 +551,8 @@
 		SCOLowFuelFailsafe	= defSCOLowFuelFailsafe;	// ENABLED/DISABLED
 		AutoDisembark		= defAutoDisembark;			// ENABLED/DISABLED
 		AutoPIPS			= defAutoPIPS;				// ENABLED/DISABLED
+		EnableOverlay		= defEnableOverlay;			// ENABLED/DISABLED
+		AutoDock			= defAutoDock;				// ENABLED/DISABLED
 		
 		// Integer settings
 		FAOFFCurves			= defFAOFFCurves;			// OFF, SLOWEST, SLOW, MEDIUM, MILD 
@@ -590,6 +598,8 @@
 		if (SCOLowFuelFailsafe) EncodedSettings = EncodedSettings | (1 << 19);  // Bit 19
 		if (AutoDisembark)		EncodedSettings = EncodedSettings | (1 << 20);	// Bit 20
 		if (AutoPIPS)			EncodedSettings = EncodedSettings | (1 << 21);	// Bit 21
+		if (EnableOverlay)		EncodedSettings = EncodedSettings | (1 << 22);	// Bit 22
+		if (AutoDock)			EncodedSettings = EncodedSettings | (1 << 23); 	// Bit 23
 		
 		printf("++	Encoded User Settings = %d\x0a", EncodedSettings);
 		
@@ -624,6 +634,8 @@
 		if ((DecodeSettings & (1 << 19))	!= 0) SCOLowFuelFailsafe = 1;	else SCOLowFuelFailsafe = 0;
 		if ((DecodeSettings & (1 << 20))	!= 0) AutoDisembark = 1;		else AutoDisembark = 0;
 		if ((DecodeSettings & (1 << 21))	!= 0) AutoPIPS = 1;				else AutoPIPS = 0;
+		if ((DecodeSettings & (1 << 22))	!= 0) EnableOverlay = 1;		else EnableOverlay = 0;
+		if ((DecodeSettings & (1 << 23))	!= 0) AutoDock = 1;				else AutoDock = 0;
 
 		printf("++	User settings decoded\x0a");
 		
@@ -661,6 +673,8 @@
 		if (SCOLowFuelFailsafe	!= defSCOLowFuelFailsafe)	printf("	SCOLowFuelFailsafe	= %d	(%d)\x0a",	SCOLowFuelFailsafe, defSCOLowFuelFailsafe);
 		if (AutoDisembark		!= defAutoDisembark)		printf("	AutoDisembark		= %d	(%d)\x0a",	AutoDisembark, defAutoDisembark);
 		if (AutoPIPS			!= defAutoPIPS)				printf("	AutoPIPS		= %d	(%d)\x0a",	AutoPIPS, defAutoPIPS);
+		if (EnableOverlay		!= defEnableOverlay)		printf("	EnableOverlay		= %d	(%d)\x0a",	EnableOverlay, defEnableOverlay);
+		if (AutoDock			!= defAutoDock)				printf("	AutoDock		= %d	(%d)\x0a",	AutoDock, defAutoDock);
 			
 		// Numeric integer user settings
 		if (FAOFFCurves			!= defFAOFFCurves)			printf("	FAOFFCurves		= %d	(%d)\x0a", FAOFFCurves, defFAOFFCurves);		// OFF, SLOWEST, SLOW, MEDIUM, MILD 
