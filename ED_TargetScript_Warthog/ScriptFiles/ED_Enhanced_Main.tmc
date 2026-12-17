@@ -8,7 +8,7 @@
 	//							THRUSTMASTER WARTHOG REQUIRED								//
 
 	// This file:	ED_Enhanced_Main.tmc	 		v600.0					// New Major Version
-	// Supports:	Elite Dangerous 				v4.4.2.1				// Does not support Legacy Horizons
+	// Supports:	Elite Dangerous 				v4.5.0.1				// Does not support Legacy Horizons
 	// Requires:	TARGET 							TARGET_v3.0.26.505_rev1	// https://support.thrustmaster.com/
 	//				Thrustmaster Drivers			2026_TMHW_1				// 
 	//				Joystick firmware				v12						// WARTHOG vI
@@ -94,12 +94,7 @@
 	
 	//Include Mapkey assignment file last
 	include "ED_MapKeyAssignment.tmh"
-
-//- Excluded from github - remove prior to publishing
-//-	DEBUG	+++++
-	include "ED_Development.tmh"	// Once development code is tested and tidied up it should be moved into one of the code files 
-//-	DEBUG	+++++
-		
+	
 	// ------------ //
 	// Main Program //
 	// ------------ //
@@ -187,11 +182,6 @@
 
 		printf("\x0a\++	Initialise Macro Chains...\x0a");
 		initMacroChains();														// Initialise Custom Macros (See ED_Macros.tmh)
-
-//- Excluded from github - remove prior to publishing
-//-	DEBUG	+++++
-		initDevMacros();														// Initialise any development macros (refer ED_Development.tmh)
-//-	DEBUG	+++++
 		
 	// -------------------------- //
 	// Initialise Flight controls //
