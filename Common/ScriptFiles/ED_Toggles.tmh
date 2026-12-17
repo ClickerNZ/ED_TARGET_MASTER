@@ -5,31 +5,31 @@
 
 	//							This file: ED_Toggles.tmh									//
 /*
-	Index:				FUNCTION
-	Line    41: 		int tgTxt2Speech() {
-	Line	58:			int tgATCChatter() {
-	Line	77:			int tgOverlay() {
-	Line    56: 		int tgEnhancedFAOFF(int dummy = 0) {
-	Line   101: 		int tgTriggerMode(int x) {
-	Line   149: 		int tgLights(int x) {
-	Line   208: 		int tgSilentRunning(int x) {
-	Line   265: 		int tgCargoScoop(int x) {
-	Line   326: 		int tgLandingGear(int Speedbrake) {
-	Line   386: 		int tgReverseThrust(int EnableSpeedBrake) {
-	Line   456: 		int tgBoost(int dummy = 0) {
-	Line   512: 		int tgHardpoints(int FixS1_Lock = 0) {
-	Line   563: 		int tgUnlockS1(int dummy) {
-	Line   571: 		int tgHUDMode(int delayannounce=0) {
-	Line   590: 		int tgFSSMode() {
-	Line   617: 		int tgPlanetView() {
-	Line   650: 		int tgWarpDrive(int JumpType) {
-	Line   759: 		int tgExtCamera() {
-	Line   779: 		int tgXAxis(int param = RESET) {
-	Line   804: 		int tgGALMap (int action) {
-	Line   826: 		int tgSYSMap (int action) {
-	Line   852: 		int tgWingBeacon(int dummy = 0) {
-	Line   874: 		int tgReportCrimes(int dummy = 0) {
-	Line   890: 		int tgAutoPIPS() {
+	Index:			FUNCTION
+	Line    43: 		int tgTxt2Speech() {
+	Line    59: 		int tgATCChatter() {
+	Line    76: 		int tgOverlay() {
+	Line    92: 		int tgEnhancedFAOFF(int dummy = 0) {
+	Line   139: 		int tgTriggerMode(int x) {
+	Line   187: 		int tgLights(int x) {
+	Line   249: 		int tgSilentRunning(int x) {
+	Line   307: 		int tgCargoScoop(int x) {
+	Line   368: 		int tgLandingGear(int Speedbrake) {
+	Line   435: 		int tgReverseThrust(int EnableSpeedBrake) {
+	Line   506: 		int tgBoost(int dummy = 0) {
+	Line   563: 		int tgHardpoints(int FixS1_Lock = 0) {
+	Line   615: 		int tgUnlockS1(int dummy) {
+	Line   623: 		int tgHUDMode(int delayannounce=0) {
+	Line   642: 		int tgFSSMode() {
+	Line   669: 		int tgPlanetView() {
+	Line   702: 		int tgWarpDrive(int JumpType) {
+	Line   811: 		int tgExtCamera() {
+	Line   831: 		int tgXAxis(int param = RESET) {
+	Line   856: 		int tgGALMap (int action) {
+	Line   878: 		int tgSYSMap (int action) {
+	Line   904: 		int tgWingBeacon(int dummy = 0) {
+	Line   926: 		int tgReportCrimes(int dummy = 0) {
+	Line   942: 		int tgAutoPIPS() {
 */
 	
 	// START
