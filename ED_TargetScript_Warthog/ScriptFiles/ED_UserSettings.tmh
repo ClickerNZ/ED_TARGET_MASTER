@@ -113,8 +113,6 @@
 	//				I've included an example below but so long as you create the folder structure, you can put this anywhere on your PC
 	//				If you do change the location, you will also need to edit the ProcessJournal.ps1 powershell file found in the SupportFiles Folder
 	
-	// alias	MyJournalData			= "C:\\Thrustmaster\\ED_TargetScript_Warthog\\SupportFiles\\Output\\MyJournalData.json";
-	
 	define	JournalReadRate			300			// Set Read Loop rate in milliseconds. (ie 1000 = one second)
 												// You may see issues if this is set too small. If you do, raise this value
 													
@@ -202,14 +200,14 @@
 	
 	// Set at top in CRITICAL Settings
 
-	alias	SoundCMD			= "";
+//-	alias	SoundCMD			= "";						// sounder.exe no longer used 
 
 	// ---------------- //
 	// AutoHUD Settings //
 	// ---------------- //
 
 	int NVGUI					= OFF;					// OFF=Disabled, ON=Enabled. Turns HUD GUI off when using Night Vision. Set to OFF (0) to disable.
-	int FSDGUI					= OFF;					// OFF=Disabled, ON=Enabled. Turns HUD GUI off when Hyperjump. Set to OFF (0) to disable
+	int FSDGUI					= ON;					// OFF=Disabled, ON=Enabled. Turns HUD GUI off when Hyperjump. Set to OFF (0) to disable
 
 	// -------- //
 	// PIP Mode //
