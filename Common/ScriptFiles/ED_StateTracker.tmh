@@ -9,17 +9,16 @@
 	Index:				FUNCTION
 	Line    40: 		int stfnReadMyJournalData() {
 	Line   120: 		int stfnReadStatusJson() {
-//	Line   268: 		int stfnWriteMaxJson() {
-	Line   268: 		int stfnNewStatusFile() {
-	Line   325: 		int stfnGetKeyValue(alias pattern, int vtype, int jsonfile = 0) {
-	Line   438: 		int stfnDecodeFlags() {
-	Line   542: 		int stfnDecodeFlags2() {
-	Line   647: 		int stfnProcessFlags(int UpdateLEDs = NO) {
-	Line  1504: 		int stfnDecodeModules(int dummy = 0) {
-	Line  1575: 		int stfnProcessMyJournalData(int dummy = 0) {
-	Line  1619: 		int stfnProcessGuiFocus() {
-	Line  1662: 		int stfnStartCheck() {
-	Line  1735: 		int stfnMyStates(int action) {
+	Line   272: 		int stfnNewStatusFile() {
+	Line   336: 		int stfnGetKeyValue(alias pattern, int vtype, int jsonfile = 0) {
+	Line   449: 		int stfnDecodeFlags() {
+	Line   553: 		int stfnDecodeFlags2() {
+	Line   658: 		int stfnProcessFlags(int UpdateLEDs = NO) {
+	Line  1538: 		int stfnDecodeModules(int dummy = 0) {
+	Line  1609: 		int stfnProcessMyJournalData(int dummy = 0) {
+	Line  1656: 		int stfnProcessGuiFocus() {
+	Line  1699: 		int stfnStartCheck() {
+	Line  1772: 		int stfnMyStates(int action) {
 */
 
 	// START
