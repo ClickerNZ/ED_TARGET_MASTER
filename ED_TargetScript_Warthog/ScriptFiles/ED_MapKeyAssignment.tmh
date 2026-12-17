@@ -10,16 +10,16 @@
 	// Contains MapKey Statements for all button and switch actions
 	// Contains MapKey Statements to announce via TextToSpeech and printf to console for each button or switch action (training mode)
 
-	/*
-	Index:		FUNCTION
-	Line   33: 	int LiveKeyMap()
+/*
+	Index:			FUNCTION
+	Line   33: 		int LiveKeyMap() {
 	Line   38:		Joystick Triggers
-	Line  271:		Throttle Lever Switches
-	Line  431:		Throttle Base Buttons
-	Line  700: 	int TrainingKeyMap()
+	Line  274:		Throttle Lever Switches
+	Line  433:		Throttle Base Buttons
+	Line  702: 		int TrainingKeyMap() {
 	Line  705:		Joystick Triggers
-	Line  920:		Throttle Lever Switches
-	Line 1079:		Throttle Base Buttons 
+	Line  925:		Throttle Lever Switches
+	Line 1082:		Throttle Base Buttons 
 	*/
 
 	// START
