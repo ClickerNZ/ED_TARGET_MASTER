@@ -2,9 +2,9 @@
 
 Refer to the Joystick and Throttle BUTTONS images below.
 
-[Joystick Buttons](/Mapfiles/T16000-Joystick-BUTTONS.png)  
+[Joystick Buttons](../Mapfiles/T16000-Joystick-BUTTONS.png)  
 
-[Throttle Buttons](/MapFiles/TWCSThrottle-BUTTONS.png)  
+[Throttle Buttons](../MapFiles/TWCSThrottle-BUTTONS.png)  
 
 For a quick reference for either the Enhanced or FULL Keymap refer to the T16000-Joystick-ENHANCED-ACTIONS and TWCSThrottle-ENHANCED-ACTIONS image files alongside the Quick Reference - ENHANCED spreadsheet.  
 

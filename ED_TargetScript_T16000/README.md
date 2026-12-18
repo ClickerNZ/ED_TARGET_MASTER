@@ -266,7 +266,7 @@ NOTE: Joystick H1D Hat switch
 >  Fourth press selects Wingman 1 again, and so on  
 
 For more information refer the following files;  
-[Button Action Reference](/ED_TargetScript_T16000/SupportFiles/Documents/ButtonActionReference.md)  
+[Button Action Reference](/ED_TargetScript_T16000/SupportFiles/Documents/ButtonActionsReference.md)  
 
 [User Guide](/ED_TargetScript_T16000/SupportFiles/Documents/UserGuide.md)  
 
