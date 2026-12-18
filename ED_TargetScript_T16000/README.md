@@ -49,7 +49,7 @@ These may simply produce a keystroke, however the main advantage of this script 
 
 Refer the following file in the SupportFiles\Documents subfolder for more information on ACTIONS.   
  
-[Button Action Reference](/SupportFiles/Documents/ButtonActionsReference.md)  
+[Button Action Reference](/ED_TargetScript_T16000/SupportFiles/Documents/ButtonActionsReference.md)  
 
 ### REQUIREMENTS
 
@@ -67,7 +67,7 @@ The zip file contains the following:
 - Changelog.txt
 - ScriptFiles folder contains all supporting script files  
 
-[Script Files Overview](./SupportFiles/Documents/ScriptFilesOverview.md)  
+[Script Files Overview](/ED_TargetScript_T16000/SupportFiles/Documents/ScriptFilesOverview.md)  
 
 - A MapFiles folder which contains  
   * Quick Reference guide spreadsheet  
@@ -121,7 +121,7 @@ I recommend you print out the ACTIONS images for the profile you are using and h
 
 Refer to the User Setting Guide file (below) for guidance on these.  
 
-[User Settings Guide](/SupportFiles/Documents/UserSettingsGuide.md)  
+[User Settings Guide](/ED_TargetScript_T16000/SupportFiles/Documents/UserSettingsGuide.md)  
 
 The ED_UserSettings.tmh file also allows you to select one of 2x different script profiles, FULL (default) or BASIC.  
 
@@ -266,9 +266,9 @@ NOTE: Joystick H1D Hat switch
 >  Fourth press selects Wingman 1 again, and so on  
 
 For more information refer the following files;  
-[Button Action Reference](/SupportFiles/Documents/ButtonActionReference.md)  
+[Button Action Reference](/ED_TargetScript_T16000/SupportFiles/Documents/ButtonActionReference.md)  
 
-[User Guide](/SupportFiles/Documents/UserGuide.md)  
+[User Guide](/ED_TargetScript_T16000/SupportFiles/Documents/UserGuide.md)  
 
 ### SUPPORT  
   
