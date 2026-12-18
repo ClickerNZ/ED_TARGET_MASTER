@@ -7,4 +7,7 @@ This package contains scripts for both the Thrustmaster T16000/TWCS as well as t
 
 [WARTHOG Reference](/ED_TargetScript_Warthog/Readme.md)  
 
+[Installation Guide](/common/supportfiles/documents/ed_target_master_installation_guide.pdf)  
+  
+
 
