@@ -40,7 +40,7 @@
 
 	// Refer 'WAV Sound Player' section 
 
-//-	alias	SoundPath			= "C:\\Thrustmaster\\Common\\sounder.exe";													// sounder.exe no longer used
+	alias	SoundPath			= "C:\\Thrustmaster\\Common\\sounder.exe";													// sounder.exe no longer used
 	alias	WAVPath				= "C:\\Thrustmaster\\Common\\sounds\\";														// Only change this if you have chosen not to use the suggested installation path on your PC
 
 	// END OF CRITICAL FILE PATH SETTINGS
@@ -127,6 +127,8 @@
 	int		VoiceRate			= 1;					// Slightly faster than default. You can set this on the fly via "!set VoiceRate 0"  (-10 ... 10) in a chat window
 	int		AltVoiceRate		= 0;					// Default. You can set this on the fly via "!set AltVoiceRate 0" (-10 ... 10) in a chat window
 
+	int		ATCChatter			= ENABLED;				// ENABLED or DISABLED. Enable this if you wish to hear the ATC Chatter comms messages 
+
 	// NOTE:	The below Text-To-Speech reference works well for Windows 10.
 	//			The instructions may not work for Windows 11.
 	//
@@ -187,7 +189,7 @@
 	// sounder.exe utility provided by https://elifulkerson.com/projects/commandline-wav-player.php
 
 	int		EnableSoundFX		= ENABLED;	 				// ENABLED or DISABLED. Enable this if you wish to use "sounder.exe"
-//-	alias	SoundCMD			= "";						// sounder.exe no longer used 
+	alias	SoundCMD			= "";						// 
 
 	//------------------//
 	// AutoHUD Settings //
