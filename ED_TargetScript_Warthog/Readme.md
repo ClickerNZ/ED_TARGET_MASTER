@@ -11,7 +11,6 @@ This script package requires latest version of TARGET software + a Thrustmaster 
 
 [Please start here](/ED_TargetScriptWarthog/SupportFiles/Documents/ED_START_HERE.pdf)  
 
-open the "Start Here.pdf" file found under the SupportFiles\Documents folder.  
 
 Fly Dangerous Commanders ... o7
 
