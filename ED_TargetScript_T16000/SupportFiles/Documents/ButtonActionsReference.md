@@ -2,7 +2,7 @@
 
 Refer to the Joystick and Throttle BUTTONS images below.
 
-[Joystick Buttons](/ED_TargetScript_T16000/Mapfiles/T16000-Joystick-BUTTONS.png)  
+[Joystick Buttons](/ED_TargetScript_T16000/MapFiles/T16000-Joystick-BUTTONS.png)  
 
 [Throttle Buttons](/ED_TargetScript_T16000/MapFiles/TWCSThrottle-BUTTONS.png)  
 
