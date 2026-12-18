@@ -103,17 +103,9 @@ The \'MapFiles\' folder contains some images which should help with this.
 I recommend you print out the ACTIONS images for the profile you are using and have handy whilst learning which buttons do what.  
 
 > Make sure you have already installed the Windows drivers for your HOTAS and TARGET software before installing this script
->
+  
 [Installation Guide](/Common/SupportFiles/Documents/ED_TARGET_MASTER_Installation_Guide.pdf)  
 
-- Unzip the package to a local drive/folder of your choice.  
-I suggest creating c:\Thrustmaster\ and copying the entire package into there.  
-- Create a backup of your current game bind files which can be found at...  
-	
-	C:\Users\\<username\>\AppData\Local\Frontier Developments\Elite Dangerous\Options\Bindings  
-	(change \<username\> in the above path to your Windows username)
- 
-- Copy the contents of my BindFiles folder into the above bindings folder.
 
 ### USER SETTINGS  
 
