@@ -11,7 +11,7 @@ The following images can be found within the Mapfiles subfolder
 ### JOYSTICK AND THROTTLE BUTTON LAYOUT  
 
 <figure>  
-    <div align= "center"><img src="/MapFiles/T16000-Joystick-BUTTONS.png" width="640"></div>  
+    <div align= "center"><img src="/ED_TargetScript_T16000/MapFiles/T16000-Joystick-BUTTONS.png" width="640"></div>  
 </figure>  
 
 <p align="center">ED_JoystickChart - BUTTON NAMES</p>  
@@ -19,7 +19,7 @@ The following images can be found within the Mapfiles subfolder
 ---  
 
 <figure>
-    <div align= "center"><img src="/MapFiles/TWCSThrottle-BUTTONS.png" width="640"></div>  
+    <div align= "center"><img src="/ED_TargetScript_T16000/MapFiles/TWCSThrottle-BUTTONS.png" width="640"></div>  
 </figure>  
 
 <p align="center">ED_ThrottleChart - BUTTON NAMES</p>  
@@ -29,7 +29,7 @@ The following images can be found within the Mapfiles subfolder
 ### BASIC KEYMAPS  
 
 <figure>  
-    <div align= "center"><img src="/MapFiles/T16000-Joystick-BASIC-ACTIONS.png" width="640"></div>  
+    <div align= "center"><img src="/ED_TargetScript_T16000/MapFiles/T16000-Joystick-BASIC-ACTIONS.png" width="640"></div>  
 </figure>
 
 <p align= "center">ED_JoystickChart - BASIC ACTIONS</p>
@@ -37,7 +37,7 @@ The following images can be found within the Mapfiles subfolder
 ---  
 
 <figure>
-    <div align= "center"><img src="/MapFiles/TWCSThrottle-BASIC-ACTIONS.png" width="640"></div>
+    <div align= "center"><img src="/ED_TargetScript_T16000/MapFiles/TWCSThrottle-BASIC-ACTIONS.png" width="640"></div>
 </figure>  
 
 <p align= "center">ED_ThrottleChart - BASIC ACTIONS</p>  
@@ -47,7 +47,7 @@ The following images can be found within the Mapfiles subfolder
 ### ENHANCED KEYMAPS  
 
 <figure>  
-    <div align= "center"><img src="/MapFiles/T16000-Joystick-ENHANCED-ACTIONS.png" width="640"></div>  
+    <div align= "center"><img src="/ED_TargetScript_T16000/MapFiles/T16000-Joystick-ENHANCED-ACTIONS.png" width="640"></div>  
 </figure>
 
 <p align= "center">ED_JoystickChart - ENHANCED ACTIONS</p>
@@ -55,7 +55,7 @@ The following images can be found within the Mapfiles subfolder
 ---  
 
 <figure>
-    <div align= "center"><img src="/MapFiles/TWCSThrottle-ENHANCED-ACTIONS.png" width="640"></div>
+    <div align= "center"><img src="/ED_TargetScript_T16000/MapFiles/TWCSThrottle-ENHANCED-ACTIONS.png" width="640"></div>
 </figure>  
 
 <p align= "center">ED_ThrottleChart - ENHANCED ACTIONS</p>  
@@ -78,7 +78,7 @@ Example:
 
 Refer to the following file for a description of each of the ACTIONS listed within the images above.   
 
-[Button Actions Reference](/SupportFiles/Documents/ButtonActionsReference.md)  
+[Button Actions Reference](/ED_TargetScript_T16000/SupportFiles/Documents/ButtonActionsReference.md)  
 
 
 ### SUPPORT  

@@ -54,7 +54,7 @@ These flags are saved to MyT16000StatusFile each time we quit the game or menulo
 If you followed my installation instructions and unzipped the script package to C:\Thrustmaster\ED_TargetScript_T16000\ then the following will not need changing.  
 If however you unzipped the package elsewhere or named the folder something else, you will need to change the following setting  
 
-- alias	MyStatusFile		= "C:\\Thrustmaster\\ED_TargetScript_T16000\\MyT16000StatusFile.tdf";  
+- alias	MyStatusFile		= "C:\\Thrustmaster\\ED_TargetScript_T16000\\MyT16000StatusFile.json";  
 
 ### Text-to-speech and SoundFX
 

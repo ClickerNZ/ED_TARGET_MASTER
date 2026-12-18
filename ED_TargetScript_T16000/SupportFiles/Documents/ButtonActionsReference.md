@@ -2,9 +2,9 @@
 
 Refer to the Joystick and Throttle BUTTONS images below.
 
-[Joystick Buttons](../Mapfiles/T16000-Joystick-BUTTONS.png)  
+[Joystick Buttons](/ED_TargetScript_T16000/Mapfiles/T16000-Joystick-BUTTONS.png)  
 
-[Throttle Buttons](../MapFiles/TWCSThrottle-BUTTONS.png)  
+[Throttle Buttons](/ED_TargetScript_T16000/MapFiles/TWCSThrottle-BUTTONS.png)  
 
 For a quick reference for either the Enhanced or FULL Keymap refer to the T16000-Joystick-ENHANCED-ACTIONS and TWCSThrottle-ENHANCED-ACTIONS image files alongside the Quick Reference - ENHANCED spreadsheet.  
 
@@ -22,7 +22,7 @@ For TS1 as an example...
 
 > NOTE: "empty" actions are available should you wish to assign the button an action.
 - Coded routines in the script which are not currently used are listed in the following document  
-[Script Files Overview](/SupportFiles/Documents/ScriptFilesOverview.md)  
+[Script Files Overview](/ED_TargetScript_T16000/SupportFiles/Documents/ScriptFilesOverview.md)  
 - Action labels may also be assigned using PULSE+"label" within ED_MapKeyAssignment.tmh.  
 > Action labels are defined within ED_GameBindings.ttm  
 
