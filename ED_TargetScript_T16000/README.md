@@ -102,10 +102,10 @@ You will, however need to spend some time becoming accustomed to what the button
 The \'MapFiles\' folder contains some images which should help with this.  
 I recommend you print out the ACTIONS images for the profile you are using and have handy whilst learning which buttons do what.  
 
-> Make sure you have already installed the Windows drivers and TARGET software before installing this script  
+> Make sure you have already installed the Windows drivers for your HOTAS and TARGET software before installing this script  
 
 - Unzip the package to a local drive/folder of your choice.  
-> I suggest creating c:\Thrustmaster\ED_TargetScript_T16000\ and copying the entire package into there.  
+> I suggest creating c:\Thrustmaster\ and copying the entire package into there.  
 - Create a backup of your current game bind files which can be found at...  
 	
 	C:\Users\\<username\>\AppData\Local\Frontier Developments\Elite Dangerous\Options\Bindings  
@@ -142,7 +142,7 @@ The ED_UserSettings.tmh file also allows you to select one of 2x different scrip
 ### SCRIPT USAGE
 
 - Open the TARGET Script Editor program.  
-- Select Munu, Open, then navigate to where you copied the package and select **ED_ENHANCED_T16000.tmc** file found in the **ScriptFiles subfolder**  
+- Select Munu, Open, then navigate to where you copied the package and select **ED_ENHANCED_MAIN.tmc** file found in the **ScriptFiles subfolder**  
 - Click 'compile'  
 - If you get no errors, hit 'run'  
 
@@ -201,7 +201,7 @@ This windows command file will try to run the Elite Dangerous Launcher and then 
 
 Before running this file, do the following;  
 
-- Create a shortcut to ED_Launcher_T16000.cmd file on your desktop  
+- Create a shortcut to ED_Launcher.cmd file on your desktop  
 - Right click and select properties and select 'Advanced'  
 - Tick the 'Run as Administrator' check box and click 'Ok'  
 - Click 'Apply' then 'ok'  
