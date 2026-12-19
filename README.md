@@ -13,7 +13,7 @@ This package contains scripts for both the Thrustmaster T16000/TWCS as well as t
   
 Disclaimer:  
 The purpose of these scripts is to provide additional function and control of your HOTAS while enhancing immersion within the game.  
-The automation these scripts provide whilst minimal, may violate Frontier Development's Terms of Service.  
+The automation these scripts provide whilst minimal and are not intended to gain any sort of gaming advantage, may violate Frontier Development's Terms of Service.  
 You agree to use these scripts for your own purposes and entirely at your own risk.  
 
 
