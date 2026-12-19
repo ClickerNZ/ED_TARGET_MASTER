@@ -1,6 +1,8 @@
 # ED_TARGET_MASTER
 CMDR Clicker's master TARGET Scripts for Elite Dangerous  
 
+STATUS: Beta  
+
 This package contains scripts for both the Thrustmaster T16000/TWCS as well as the WARTHOG flight controllers 
 
 >    NOTE: This package size is quite large due to the included Piper voices and ATC WAV files   
