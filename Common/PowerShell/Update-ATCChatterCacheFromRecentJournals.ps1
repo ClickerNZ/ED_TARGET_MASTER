@@ -20,7 +20,7 @@
 param(
     [string]$JournalFolder = "$env:USERPROFILE\Saved Games\Frontier Developments\Elite Dangerous",
     [string]$ATCModulePath = "C:\Thrustmaster\Common\PowerShell\Modules\ATCChatter",
-    [string]$PiperExePath = Join-Path (py -c "import sysconfig; print(sysconfig.get_path('scripts'))") "piper.exe",
+    [string]$PiperExePath = (Join-Path (py -c "import sysconfig; print(sysconfig.get_path('scripts'))") "piper.exe"),
     [string]$PiperModelFolder = "C:\Thrustmaster\Common\Piper\Voices",
     [string]$OriginalCacheFolder = "C:\Thrustmaster\Common\Piper\ATCChatter",
     [string]$FilteredCacheFolder = "C:\Thrustmaster\Common\Piper\ATCChatter_Filtered",
