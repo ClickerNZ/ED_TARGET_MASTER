@@ -55,7 +55,7 @@ $Global:ATCChatter = $true
 # https://support.microsoft.com/en-nz/help/22805/windows-10-supported-narrator-languages-voices 
 # https://www.ghacks.net/2018/08/11/unlock-all-windows-10-tts-voices-system-wide-to-get-more-of-them/
 
-$voice = "Microsoft Catherine"
+$voice = "Microsoft Zira Desktop"
 $rate  = 1
 $volume= 80
 [TTS]::SpeakText("Journal processor version $MyVersion loading", $voice, $rate, $volume)
