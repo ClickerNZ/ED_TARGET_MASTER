@@ -12,7 +12,8 @@
 # -------------------------
 # Config - Piper TTS
 # -------------------------
-$script:PiperExePath     = "C:\Users\Den\AppData\Local\Programs\Python\Python313\Scripts\piper.exe"
+$script:PiperExePath     = Join-Path (py -3.14 -c "import sysconfig; print(sysconfig.get_path('scripts'))") "piper.exe"
+
 $script:PiperModelFolder = "C:\Thrustmaster\Common\Piper\Voices"
 
 # Use your renamed Piper voice model filenames here.
