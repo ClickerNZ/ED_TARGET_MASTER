@@ -301,7 +301,7 @@ function Invoke-TargetTTSFile {
 # -------------------------
 # Startup
 # -------------------------
-$voice = "Microsoft Zira"
+$voice = "Microsoft Zira Desktop"
 $rate  = 1
 $volume = 80
 
