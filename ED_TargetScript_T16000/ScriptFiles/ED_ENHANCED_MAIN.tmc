@@ -8,7 +8,7 @@
 	//								T16000 + TWCS REQUIRED									//
 
 	// This file:	ED_ENHANCED_MAIN.tmc							// v2 
-	// Supports:	Elite Dangerous			v4.5.0.1				// Does not support Legacy Horizons
+	// Supports:	Elite Dangerous			v4.5.0.2				// Does not support Legacy Horizons
 	// Requires:	TARGET					TARGET_v3.0.26.505_rev1	// https://support.thrustmaster.com/
 	//				Thrustmaster Drivers	2026_TFHT_3				// 
 
@@ -91,7 +91,7 @@
 	
 	int main() {
 
-		printf("\x0a\++	Initialise hardware	...	Start	++\x0a\x0a");			// Eliminates error messages relating to unfound devices
+		printf("\x0a\++	Initialise hardware	...	Start	++\x0a\x0a");			// Excluding unsupported devices eliminates error messages relating to unfound devices
 																				// Refer target.tmh alias list
 		Exclude(&HCougar);
 		Exclude(&LMFD);
@@ -179,7 +179,7 @@
 
 		printf("\x0a\++	Initialise Custom Commands...\x0a");
 		initMacroChains();														// Initialise Custom Macros (See ED_Macros.tmh)
-		
+
 		fnStartupMapKeyMode();													// Select MapKey assignments on script startup
 		
 	// ----------------- //
