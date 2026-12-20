@@ -79,7 +79,7 @@ echo.
 
 rem pause
 
-echo Start EDLauncher...
+echo Start Clicker's EDLauncher...
 d:
 cd "\Program Files (x86)\Frontier\EDLaunch"
 start EDLaunch.exe
@@ -135,19 +135,20 @@ cd "\program files (x86)\thrustmaster\target\x64\"
 start targetgui.exe -r "%ED_PREFIX%\ScriptFiles\ed_enhanced_main.tmc"
 echo.
 
-timeout /t 5 /nobreak >nul
-rem pause
-echo. 
-echo Start TTSMonitor powershell script...
-start powershell -NoProfile -ExecutionPolicy Bypass -NonInteractive -File "%COMMONFOLDER%\PowerShell\TTSMonitor.ps1"
+timeout /t 5
+
+rem DO THESE LAST
+
+echo Start ProcessJournal powershell script...
+start powershell -NoProfile -ExecutionPolicy Bypass -NonInteractive -File "%PATH_Common%\PowerShell\ProcessJournal.ps1"
 echo.
 
 timeout /t 20 /nobreak >nul
+rem pause
 
-rem DO THIS LAST
-
-echo Start ProcessJournal powershell script...
-start powershell -NoProfile -ExecutionPolicy Bypass -NonInteractive -File "%COMMONFOLDER%\PowerShell\ProcessJournal.ps1"
+echo. 
+echo Start TTSMonitor powershell script...
+start powershell -NoProfile -ExecutionPolicy Bypass -NonInteractive -File "%PATH_Common%\PowerShell\TTSMonitor.ps1"
 echo.
 
 timeout /t 10
