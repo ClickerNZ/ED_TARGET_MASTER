@@ -7,8 +7,8 @@
 
 	//							THRUSTMASTER WARTHOG REQUIRED								//
 
-	// This file:	ED_Enhanced_Main.tmc	 		v600.0					// New Major Version
-	// Supports:	Elite Dangerous 				v4.5.0.1				// Does not support Legacy Horizons
+	// This file:	ED_Enhanced_Main.tmc	 		v600.0					// Major Version
+	// Supports:	Elite Dangerous 				v4.5.0.2				// Does not support Legacy Horizons
 	// Requires:	TARGET 							TARGET_v3.0.26.505_rev1	// https://support.thrustmaster.com/
 	//				Thrustmaster Drivers			2026_TMHW_1				// 
 	//				Joystick firmware				v12						// WARTHOG vI
@@ -101,7 +101,7 @@
 	
 	int main() {
 	
-		printf("\x0a\++	Initialise hardware	...	Start	++\x0a\x0a");			// Eliminates error messages relating to unfound devices
+		printf("\x0a\++	Initialise hardware	...	Start	++\x0a\x0a");			// Excluding unsupported devices eliminates error messages relating to unfound devices
 																				// Check target.tmh alias list
 		
 		// We exlude all devices not supported by this script...this list must be updated each time THRUSTMASTER releases a new version of TARGET
@@ -182,7 +182,7 @@
 
 		printf("\x0a\++	Initialise Macro Chains...\x0a");
 		initMacroChains();														// Initialise Custom Macros (See ED_Macros.tmh)
-		
+
 	// -------------------------- //
 	// Initialise Flight controls //
 	// -------------------------- //
